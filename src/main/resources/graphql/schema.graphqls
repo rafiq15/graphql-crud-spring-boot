@@ -1,0 +1,115 @@
+# Employee GraphQL Schema
+
+# Scalar types
+scalar DateTime
+
+# Address Type
+type Address {
+    id: ID!
+    street: String!
+    city: String!
+    state: String!
+    zipCode: String!
+    createdAt: DateTime
+    updatedAt: DateTime
+}
+
+# Employee Type
+type Employee {
+    id: ID!
+    firstName: String!
+    lastName: String!
+    email: String!
+    role: String!
+    address: Address
+    createdAt: DateTime
+    updatedAt: DateTime
+}
+
+# Response Types for API responses
+type EmployeeData {
+    id: ID!
+    firstName: String!
+    lastName: String!
+    email: String!
+    role: String!
+    address: AddressData
+}
+
+type AddressData {
+    id: ID!
+    street: String!
+    city: String!
+    state: String!
+    zipCode: String!
+}
+
+type EmployeeResponse {
+    success: Boolean!
+    message: String!
+    employee: EmployeeData
+    timestamp: String!
+    code: Int!
+}
+
+type DeleteResponse {
+    success: Boolean!
+    message: String!
+    deleted: Boolean!
+    timestamp: String!
+    code: Int!
+}
+
+# Input Types for Mutations
+input AddressInput {
+    street: String!
+    city: String!
+    state: String!
+    zipCode: String!
+}
+
+input CreateEmployeeInput {
+    firstName: String!
+    lastName: String!
+    email: String!
+    role: String!
+    address: AddressInput
+}
+
+input UpdateEmployeeInput {
+    firstName: String
+    lastName: String
+    email: String
+    role: String
+    address: AddressInput
+}
+
+# Query Type
+type Query {
+    # Get all employees
+    getAllEmployees: [Employee!]!
+    
+    # Get employee by ID
+    getEmployeeById(id: ID!): Employee
+    
+    # Get employees by role
+    getEmployeesByRole(role: String!): [Employee!]!
+    
+    # Search employees by name
+    searchEmployeesByName(searchTerm: String!): [Employee!]!
+}
+
+# Mutation Type
+type Mutation {
+    # Create a new employee
+    createEmployee(input: CreateEmployeeInput!): EmployeeResponse!
+    
+    # Update an existing employee
+    updateEmployee(id: ID!, input: UpdateEmployeeInput!): EmployeeResponse!
+    
+    # Delete an employee
+    deleteEmployee(id: ID!): DeleteResponse!
+    
+    # Update employee address
+    updateEmployeeAddress(employeeId: ID!, address: AddressInput!): EmployeeResponse!
+}

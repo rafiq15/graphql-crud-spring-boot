@@ -1,0 +1,4 @@
+package com.graphql.dto.response;
+
+public record AddressResponse(Long id, String street, String city, String state, String zipCode) {
+}

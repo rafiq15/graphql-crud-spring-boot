@@ -1,0 +1,808 @@
+{
+  "info": {
+    "name": "GraphQL Employee Management API",
+    "description": "Complete CRUD operations for Employee management with GraphQL API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "graphql-employee-api",
+    "version": "2.1.0"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:9491",
+      "type": "string"
+    },
+    {
+      "key": "graphqlEndpoint",
+      "value": "{{baseUrl}}/graphql",
+      "type": "string"
+    },
+    {
+      "key": "employeeId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Queries",
+      "item": [
+        {
+          "name": "Get All Employees",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response contains employees array\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.data).to.have.property('getAllEmployees');",
+                  "    pm.expect(jsonData.data.getAllEmployees).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query { getAllEmployees { id firstName lastName email role address { id street city state zipCode createdAt updatedAt } createdAt updatedAt } }\"\n}"
+            },
+            "url": {
+              "raw": "{{graphqlEndpoint}}",
+              "host": ["{{graphqlEndpoint}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Employee by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Employee found or null\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.data).to.have.property('getEmployeeById');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query($id: Long!) { getEmployeeById(id: $id) { id firstName lastName email role address { id street city state zipCode createdAt updatedAt } createdAt updatedAt } }\",\n  \"variables\": {\n    \"id\": 1\n  }\n}"
+            },
+            "url": {
+              "raw": "{{graphqlEndpoint}}",
+              "host": ["{{graphqlEndpoint}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Employees by Role",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response contains employees array\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.data).to.have.property('getEmployeesByRole');",
+                  "    pm.expect(jsonData.data.getEmployeesByRole).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query($role: String!) { getEmployeesByRole(role: $role) { id firstName lastName email role address { id street city state zipCode } createdAt updatedAt } }\",\n  \"variables\": {\n    \"role\": \"Software Engineer\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{graphqlEndpoint}}",
+              "host": ["{{graphqlEndpoint}}"]
+            }
+          }
+        },
+        {
+          "name": "Search Employees by Name",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response contains employees array\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.data).to.have.property('searchEmployeesByName');",
+                  "    pm.expect(jsonData.data.searchEmployeesByName).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query($searchTerm: String!) { searchEmployeesByName(searchTerm: $searchTerm) { id firstName lastName email role address { id street city state zipCode } createdAt updatedAt } }\",\n  \"variables\": {\n    \"searchTerm\": \"John\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{graphqlEndpoint}}",
+              "host": ["{{graphqlEndpoint}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mutations",
+      "item": [
+        {
+          "name": "Create Employee with Address",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response received\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('data');",
+                  "    if (jsonData.data && jsonData.data.createEmployee) {",
+                  "        if (jsonData.data.createEmployee.success && jsonData.data.createEmployee.employee) {",
+                  "            pm.environment.set(\"employeeId\", jsonData.data.createEmployee.employee.id);",
+                  "            console.log(\"Employee created with ID: \" + jsonData.data.createEmployee.employee.id);",
+                  "        } else {",
+                  "            console.log(\"Employee creation failed: \" + jsonData.data.createEmployee.message);",
+                  "        }",
+                  "    } else if (jsonData.errors) {",
+                  "        console.log(\"GraphQL errors: \" + JSON.stringify(jsonData.errors));",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation($input: CreateEmployeeInput!) { createEmployee(input: $input) { success message employee { id firstName lastName email role address { id street city state zipCode } } timestamp code } }\",\n  \"variables\": {\n    \"input\": {\n      \"firstName\": \"John\",\n      \"lastName\": \"Doe\",\n      \"email\": \"john.doe@example.com\",\n      \"role\": \"Software Engineer\",\n      \"address\": {\n        \"street\": \"123 Main Street\",\n        \"city\": \"New York\",\n        \"state\": \"NY\",\n        \"zipCode\": \"10001\"\n      }\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{graphqlEndpoint}}",
+              "host": ["{{graphqlEndpoint}}"]
+            }
+          }
+        },
+        {
+          "name": "Create Employee Simple Test",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response received\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    console.log(\"Full response: \" + JSON.stringify(jsonData));",
+                  "    pm.expect(jsonData).to.have.property('data');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation { createEmployee(input: {firstName: \\\"Jane\\\", lastName: \\\"Smith\\\", email: \\\"jane.smith@test.com\\\", role: \\\"Developer\\\"}) { success message employee { id firstName lastName email role } } }\"\n}"
+            },
+            "url": {
+              "raw": "{{graphqlEndpoint}}",
+              "host": ["{{graphqlEndpoint}}"]
+            }
+          }
+        },
+        {
+          "name": "Create Employee without Address",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Employee created successfully\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.data.createEmployee.success).to.be.true;",
+                  "    pm.expect(jsonData.data.createEmployee.employee).to.have.property('id');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation($input: CreateEmployeeInput!) { createEmployee(input: $input) { success message employee { id firstName lastName email role } timestamp code } }\",\n  \"variables\": {\n    \"input\": {\n      \"firstName\": \"Jane\",\n      \"lastName\": \"Smith\",\n      \"email\": \"jane.smith@example.com\",\n      \"role\": \"Product Manager\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{graphqlEndpoint}}",
+              "host": ["{{graphqlEndpoint}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Employee",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Employee updated successfully\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.data.updateEmployee.success).to.be.true;",
+                  "    pm.expect(jsonData.data.updateEmployee.employee).to.have.property('id');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation($id: Long!, $input: UpdateEmployeeInput!) { updateEmployee(id: $id, input: $input) { success message employee { id firstName lastName email role address { id street city state zipCode } } timestamp code } }\",\n  \"variables\": {\n    \"id\": {{employeeId}},\n    \"input\": {\n      \"firstName\": \"John\",\n      \"lastName\": \"Smith\",\n      \"email\": \"john.smith@example.com\",\n      \"role\": \"Senior Software Engineer\",\n      \"address\": {\n        \"street\": \"456 Oak Avenue\",\n        \"city\": \"San Francisco\",\n        \"state\": \"CA\",\n        \"zipCode\": \"94102\"\n      }\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{graphqlEndpoint}}",
+              "host": ["{{graphqlEndpoint}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Employee Partial",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Employee updated successfully\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.data.updateEmployee.success).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation($id: Long!, $input: UpdateEmployeeInput!) { updateEmployee(id: $id, input: $input) { success message employee { id firstName lastName email role } timestamp code } }\",\n  \"variables\": {\n    \"id\": {{employeeId}},\n    \"input\": {\n      \"role\": \"Team Lead\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{graphqlEndpoint}}",
+              "host": ["{{graphqlEndpoint}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Employee Address Only",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Address updated successfully\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.data.updateEmployeeAddress.success).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation($employeeId: Long!, $address: AddressInput!) { updateEmployeeAddress(employeeId: $employeeId, address: $address) { success message employee { id firstName lastName address { id street city state zipCode } } timestamp code } }\",\n  \"variables\": {\n    \"employeeId\": {{employeeId}},\n    \"address\": {\n      \"street\": \"789 Pine Street\",\n      \"city\": \"Seattle\",\n      \"state\": \"WA\",\n      \"zipCode\": \"98101\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{graphqlEndpoint}}",
+              "host": ["{{graphqlEndpoint}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Employee",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Employee deleted successfully\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.data.deleteEmployee).to.have.property('success');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation($id: Long!) { deleteEmployee(id: $id) { success message deleted timestamp code } }\",\n  \"variables\": {\n    \"id\": {{employeeId}}\n  }\n}"
+            },
+            "url": {
+              "raw": "{{graphqlEndpoint}}",
+              "host": ["{{graphqlEndpoint}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Test Scenarios",
+      "item": [
+        {
+          "name": "CRUD Test Sequence",
+          "item": [
+            {
+              "name": "1. Create Test Employee",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Employee created successfully\", function () {",
+                      "    var jsonData = pm.response.json();",
+                      "    pm.expect(jsonData.data.createEmployee.success).to.be.true;",
+                      "    pm.expect(jsonData.data.createEmployee.employee).to.have.property('id');",
+                      "    pm.environment.set(\"testEmployeeId\", jsonData.data.createEmployee.employee.id);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"query\": \"mutation($input: CreateEmployeeInput!) { createEmployee(input: $input) { success message employee { id firstName lastName email role address { id street city state zipCode } } } }\",\n  \"variables\": {\n    \"input\": {\n      \"firstName\": \"Test\",\n      \"lastName\": \"User\",\n      \"email\": \"test.user@example.com\",\n      \"role\": \"Developer\",\n      \"address\": {\n        \"street\": \"123 Test Street\",\n        \"city\": \"Test City\",\n        \"state\": \"TS\",\n        \"zipCode\": \"12345\"\n      }\n    }\n  }\n}"
+                },
+                "url": {
+                  "raw": "{{graphqlEndpoint}}",
+                  "host": ["{{graphqlEndpoint}}"]
+                }
+              }
+            },
+            {
+              "name": "2. Get Test Employee",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Employee retrieved successfully\", function () {",
+                      "    var jsonData = pm.response.json();",
+                      "    pm.expect(jsonData.data.getEmployeeById).to.not.be.null;",
+                      "    pm.expect(jsonData.data.getEmployeeById).to.have.property('id');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"query\": \"query($id: Long!) { getEmployeeById(id: $id) { id firstName lastName email role address { id street city state zipCode } } }\",\n  \"variables\": {\n    \"id\": {{testEmployeeId}}\n  }\n}"
+                },
+                "url": {
+                  "raw": "{{graphqlEndpoint}}",
+                  "host": ["{{graphqlEndpoint}}"]
+                }
+              }
+            },
+            {
+              "name": "3. Update Test Employee",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Employee updated successfully\", function () {",
+                      "    var jsonData = pm.response.json();",
+                      "    pm.expect(jsonData.data.updateEmployee.success).to.be.true;",
+                      "    pm.expect(jsonData.data.updateEmployee.employee.role).to.equal('Senior Developer');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"query\": \"mutation($id: Long!, $input: UpdateEmployeeInput!) { updateEmployee(id: $id, input: $input) { success message employee { id firstName lastName role } } }\",\n  \"variables\": {\n    \"id\": {{testEmployeeId}},\n    \"input\": {\n      \"role\": \"Senior Developer\"\n    }\n  }\n}"
+                },
+                "url": {
+                  "raw": "{{graphqlEndpoint}}",
+                  "host": ["{{graphqlEndpoint}}"]
+                }
+              }
+            },
+            {
+              "name": "4. Delete Test Employee",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Employee deleted successfully\", function () {",
+                      "    var jsonData = pm.response.json();",
+                      "    pm.expect(jsonData.data.deleteEmployee.success).to.be.true;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"query\": \"mutation($id: Long!) { deleteEmployee(id: $id) { success message deleted } }\",\n  \"variables\": {\n    \"id\": {{testEmployeeId}}\n  }\n}"
+                },
+                "url": {
+                  "raw": "{{graphqlEndpoint}}",
+                  "host": ["{{graphqlEndpoint}}"]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Error Handling Tests",
+      "item": [
+        {
+          "name": "Get Non-Existent Employee",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Returns null for non-existent employee\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.data.getEmployeeById).to.be.null;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query { getEmployeeById(id: 99999) { id firstName lastName email role } }\"\n}"
+            },
+            "url": {
+              "raw": "{{graphqlEndpoint}}",
+              "host": ["{{graphqlEndpoint}}"]
+            }
+          }
+        },
+        {
+          "name": "Create Employee with Duplicate Email",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Returns error for duplicate email\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.data.createEmployee.success).to.be.false;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation($input: CreateEmployeeInput!) { createEmployee(input: $input) { success message employee { id } timestamp code } }\",\n  \"variables\": {\n    \"input\": {\n      \"firstName\": \"Duplicate\",\n      \"lastName\": \"User\",\n      \"email\": \"john.doe@example.com\",\n      \"role\": \"Developer\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{graphqlEndpoint}}",
+              "host": ["{{graphqlEndpoint}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Non-Existent Employee",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Returns not found response\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.data.deleteEmployee.success).to.be.false;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation { deleteEmployee(id: 99999) { success message deleted timestamp code } }\"\n}"
+            },
+            "url": {
+              "raw": "{{graphqlEndpoint}}",
+              "host": ["{{graphqlEndpoint}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Validation Tests",
+      "item": [
+        {
+          "name": "Create Employee with Invalid Data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Validation error returned\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    // Should either have errors or success=false",
+                  "    pm.expect(jsonData).to.satisfy(function(response) {",
+                  "        return response.errors || (response.data && response.data.createEmployee && !response.data.createEmployee.success);",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation($input: CreateEmployeeInput!) { createEmployee(input: $input) { success message employee { id } } }\",\n  \"variables\": {\n    \"input\": {\n      \"firstName\": \"\",\n      \"lastName\": \"\",\n      \"email\": \"invalid-email\",\n      \"role\": \"\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{graphqlEndpoint}}",
+              "host": ["{{graphqlEndpoint}}"]
+            }
+          }
+        },
+        {
+          "name": "Search with Empty Term",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Handles empty search term\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    // Should either return error or empty array",
+                  "    pm.expect(jsonData).to.satisfy(function(response) {",
+                  "        return response.errors || (response.data && Array.isArray(response.data.searchEmployeesByName));",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query($searchTerm: String!) { searchEmployeesByName(searchTerm: $searchTerm) { id firstName lastName email role } }\",\n  \"variables\": {\n    \"searchTerm\": \"\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{graphqlEndpoint}}",
+              "host": ["{{graphqlEndpoint}}"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

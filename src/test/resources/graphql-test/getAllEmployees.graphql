@@ -1,0 +1,15 @@
+query getAllEmployees {
+    getAllEmployees {
+        id
+        firstName
+        lastName
+        email
+        role
+        address {
+            street
+            city
+            state
+            zipCode
+        }
+    }
+}

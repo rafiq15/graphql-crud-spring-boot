@@ -1,0 +1,11 @@
+# Production Environment Configuration
+app:
+  timezone: "UTC"
+  date-format: "yyyy-MM-dd'T'HH:mm:ss'Z'"
+
+spring:
+  jpa:
+    show-sql: false
+  graphql:
+    graphiql:
+      enabled: false

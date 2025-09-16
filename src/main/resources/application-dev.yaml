@@ -1,0 +1,11 @@
+# Development Environment Configuration
+app:
+  timezone: "UTC"
+  date-format: "yyyy-MM-dd HH:mm:ss"
+
+spring:
+  jpa:
+    show-sql: true
+  graphql:
+    graphiql:
+      enabled: true

@@ -1,0 +1,28 @@
+server:
+  port: 9491
+
+spring:
+  application:
+    name: graphql-crud
+  profiles:
+    active: local
+  datasource:
+    url: jdbc:postgresql://localhost:5432/employee_db
+    username: postgres
+    password: root
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+      show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  graphql:
+    graphiql:
+      enabled: true
+
+# Application Configuration (Default values)
+app:
+  timezone: "${APP_TIMEZONE:UTC}"
+  date-format: "${APP_DATE_FORMAT:yyyy-MM-dd HH:mm:ss}"
